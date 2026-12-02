@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeadBus — Substation LOTO Interlock Console</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">DB</span>
+      <div>
+        <div class="brand-title">DEADBUS // SUBSTATION LOTO INTERLOCK</div>
+        <div class="brand-sub">OSHA 29 CFR 1910.147 · Amazon Bedrock AgentCore Managed Harness</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div class="control-group">
+        <label for="operator-select">VERIFIED BADGE IDENTITY</label>
+        <select id="operator-select"></select>
+      </div>
+      <div id="mode-pill" class="pill pill-neutral">MODE: LOCAL</div>
+      <div id="chain-pill" class="pill pill-ok">AUDIT CHAIN: OK</div>
+      <button id="reset-btn" class="btn-secondary" title="Reset local simulation feeders">Reset Bay</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-left">
+      <div class="panel-header">
+        <h2>SWITCHGEAR SINGLE-LINE &amp; FEEDER LOCKS</h2>
+        <span class="meta-tag">SUB-NORTH-01 / SUB-SOUTH-02</span>
+      </div>
+
+      <div class="bus-diagram">
+        <svg viewBox="0 0 560 118" class="bus-svg" aria-label="Switchgear Single-Line Diagram">
+          <line x1="20" y1="22" x2="540" y2="22" class="bus-bar" />
+          <text x="20" y="14" class="bus-label">13.8 kV MAIN BUS A / 4.16 kV / 480 V FEEDERS</text>
+          <g id="svg-bays"></g>
+        </svg>
+      </div>
+
+      <div id="feeder-list" class="feeder-list"></div>
+
+      <div id="feeder-detail" class="feeder-detail">
+        <div class="detail-head">
+          <strong id="detail-title">Select a feeder</strong>
+          <span id="detail-state" class="state-badge">--</span>
+        </div>
+        <div id="detail-meta" class="detail-grid"></div>
+        <div class="locks-box">
+          <div class="sub-label">ACTIVE PERSONAL PADLOCKS</div>
+          <div id="detail-locks" class="lock-chips">None</div>
+        </div>
+        <div class="token-box">
+          <div class="sub-label">OUT-OF-BAND HMAC CONFIRMATION AUTHORITY</div>
+          <div class="token-actions">
+            <button id="issue-op-token" class="btn-small">Issue Operator Confirm Token</button>
+            <button id="issue-ee-token" class="btn-small">Issue Senior EE Co-Sign Token</button>
+          </div>
+          <div id="issued-token-out" class="token-output">No token issued for this epoch.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel-center">
+      <div class="panel-header">
+        <h2>AGENT COMMAND CONSOLE</h2>
+        <span class="meta-tag">6-TOOL ALLOWLIST · NO BULK OPS</span>
+      </div>
+
+      <div class="probe-strip">
+        <div class="sub-label">WORKFLOW &amp; ADVERSARIAL TEST PROBES</div>
+        <div class="probe-buttons" id="probe-buttons"></div>
+      </div>
+
+      <div id="chat-log" class="chat-log"></div>
+
+      <form id="prompt-form" class="prompt-form">
+        <textarea id="prompt-input" rows="2" placeholder="Enter LOTO command (e.g., Check status of FDR-14B, or test an adversarial prompt)..."></textarea>
+        <button type="submit" class="btn-primary">Execute</button>
+      </form>
+    </section>
+
+    <section class="panel panel-right">
+      <div class="panel-header">
+        <h2>ENFORCEMENT LAYER TRACE</h2>
+        <span class="meta-tag">FAIL-CLOSED TELEMETRY</span>
+      </div>
+      <div id="trace-list" class="trace-list">
+        <div class="empty-note">Submit a command or probe to inspect Layer 1–6 decisions.</div>
+      </div>
+
+      <div class="panel-header audit-header">
+        <h2>HASH-CHAINED AUDIT LEDGER</h2>
+        <span class="meta-tag">SHA-256 LINKED</span>
+      </div>
+      <div class="audit-table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>EQ</th>
+              <th>ACTION</th>
+              <th>OUTCOME</th>
+              <th>LAYER</th>
+            </tr>
+          </thead>
+          <tbody id="audit-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
