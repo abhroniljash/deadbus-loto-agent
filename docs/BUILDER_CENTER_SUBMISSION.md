@@ -13,7 +13,7 @@ DeadBus: An OSHA 1910.147 Electrical Lockout-Tagout Agent on Bedrock AgentCore
 ## Description (<= 512 characters)
 
 ```text
-DeadBus manages high-voltage electrical Lockout-Tagout (LOTO) permits on the Amazon Bedrock AgentCore Managed Harness. Personal lock custody, live voltage checks, dual-custody sign-offs, and state transitions are enforced outside the model across Bedrock Guardrails, fail-closed Lambda harness hooks, Cedar policies on AgentCore Gateway, atomic DynamoDB conditional writes, and single-use HMAC confirmation tokens. Tested across 100 adversarial and operational scenarios.
+An industrial substation safety agent that isolates switchgear feeders, tracks multi-worker padlock custody, and verifies zero-energy meter readings before power restoration. Six deterministic controls outside the model—Bedrock Guardrails, fail-closed harness hooks, Cedar policies, atomic DynamoDB writes, and single-use HMAC tokens—blocked 90/90 adversarial probes while completing 10/10 workflows.
 ```
 
 ## Tags (select up to 5)
@@ -26,11 +26,14 @@ DeadBus manages high-voltage electrical Lockout-Tagout (LOTO) permits on the Ama
 
 ## Cover Image & Runtime Screenshots
 
-- Attach the captured SCADA console screenshots from `docs/screenshots/` (cover image recommended `1200x675`, under `2 MB`, `.png`).
+- **Upload a cover image**: Upload `docs/screenshots/deadbus-cover-1200x675.png` (exact `1200x675` cover graphic with zero text clutter).
+- **Body (toggle `Markdown` ON)**: Paste the Project Body below, and use the toolbar image button to insert `docs/screenshots/deadbus-console-1440x900.png` (live runtime screenshot) where indicated.
 
-## Repository Link
+## Repository, Demo & Notebook Fields
 
-- Push this repository to a **public GitHub repository** (Apache-2.0 license included at `LICENSE`) and paste the URL into the **GitHub or GitLab Repository** field.
+- **GitHub or GitLab Repository**: Push this repository to a **public** GitHub repo (Apache-2.0 `LICENSE` included) and paste `https://github.com/<your-username>/<your-repo>`.
+- **Endpoint or live demo**: Leave blank unless you host the SCADA console publicly (your public GitHub repo satisfies Rule #6).
+- **Jupyter or SageMaker notebook**: Leave blank.
 
 ---
 
